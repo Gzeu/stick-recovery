@@ -33,7 +33,7 @@ dirs = "5.0"
 image = "0.25"
 
 # Compression
-zip = "2.1"
+zip = "9.10"
 flate2 = "1.0"
 
 # UUID generation
