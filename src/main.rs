@@ -66,15 +66,27 @@ async fn main() -> Result<()> {
             cli::list_devices().await?;
         }
         Commands::Partitions { device } => {
+            if device.is_empty() {
+                anyhow::bail!("Device path cannot be empty");
+            }
             cli::show_partitions(&device)?;
         }
         Commands::Scan { device, scan_type, output } => {
+            if device.is_empty() {
+                anyhow::bail!("Device path cannot be empty");
+            }
             cli::scan_device(device, &scan_type, &output).await?;
         }
         Commands::Image { device, output } => {
+            if device.is_empty() || output.is_empty() {
+                anyhow::bail!("Device path and output path cannot be empty");
+            }
             cli::create_image(&device, &output).await?;
         }
         Commands::RecoverImage { image, output } => {
+            if image.is_empty() {
+                anyhow::bail!("Image path cannot be empty");
+            }
             cli::recover_from_image(&image, &output).await?;
         }
     }
