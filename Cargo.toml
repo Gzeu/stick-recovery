@@ -43,7 +43,7 @@ uuid = { version = "1.0", features = ["v4"] }
 chrono = "0.4"
 
 # Progress reporting
-indicatif = "0.17"
+indicatif = "0.18"
 
 # Hex manipulation
 hex = "0.4"
