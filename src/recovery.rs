@@ -9,7 +9,10 @@ pub struct RecoveredFile {
 }
 
 pub async fn recover_files(device: &str, output_dir: &str) -> Result<Vec<RecoveredFile>> {
-    if device.trim().is_empty() || output_dir.trim().is_empty() {
+    let device = device.trim();
+    let output_dir = output_dir.trim();
+
+    if device.is_empty() || output_dir.is_empty() {
         return Err(anyhow::anyhow!("Device and output directory must be specified"));
     }
 
