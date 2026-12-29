@@ -8,7 +8,11 @@ pub struct RecoveredFile {
     pub recovery_probability: f32,
 }
 
-pub async fn recover_files(_device: &str, _output_dir: &str) -> Result<Vec<RecoveredFile>> {
+pub async fn recover_files(device: &str, output_dir: &str) -> Result<Vec<RecoveredFile>> {
+    if device.is_empty() || output_dir.is_empty() {
+        return Err(anyhow::anyhow!("Device and output directory must be specified"));
+    }
+
     // Placeholder implementation
     Ok(vec![
         RecoveredFile {
