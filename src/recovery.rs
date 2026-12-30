@@ -16,6 +16,10 @@ pub async fn recover_files(device: &str, output_dir: &str) -> Result<Vec<Recover
         return Err(anyhow::anyhow!("Device and output directory must be specified"));
     }
 
+    if device == output_dir {
+        return Err(anyhow::anyhow!("Output directory cannot be the same as the recovery device"));
+    }
+
     // Placeholder implementation
     Ok(vec![
         RecoveredFile {
